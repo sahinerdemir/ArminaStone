@@ -70,8 +70,8 @@ gl_FragColor=vec4(c,1.);}`);
 gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
 const mesh=[],white=[1,1,1],black=[.135,.132,.128],steel=[.24,.235,.23],wall=[.77,.725,.675],yellow=[1,.68,.05];
 function quad(a,b,c,d,color,k=-6){let v=[a,b,c,d];for(let j of [0,1,2,0,2,3])mesh.push(...v[j],...color,j==1||j==2?1:0,j>1?1:0,k)}
-function box(x,y,z,W,H,D,col,rot=0,tilt=0){
-let p=[];for(let i=0;i<8;i++){let a=(i&1?.5:-.5)*W,b=(i&2?.5:-.5)*H,d=(i&4?.5:-.5)*D;p.push([x+a*cos(rot)-b*sin(rot),y+b*cos(rot)+a*sin(rot)+d*tilt,z+d])}
+function box(x,y,z,W,H,D,col,rot=0,tilt=0,yaw=0){
+let p=[];for(let i=0;i<8;i++){let a=(i&1?.5:-.5)*W,b=(i&2?.5:-.5)*H,d=(i&4?.5:-.5)*D;let u=a*cos(rot)-b*sin(rot);p.push([x+u*cos(yaw)-d*sin(yaw),y+b*cos(rot)+a*sin(rot)+d*tilt,z+u*sin(yaw)+d*cos(yaw)])}
 function f(a,b,c,d,l){quad(p[a],p[b],p[c],p[d],col.map(v=>v*l))}
 f(0,1,3,2,.88);f(4,5,7,6,.88);f(0,4,6,2,.73);f(1,5,7,3,.73);f(0,1,5,4,.56);f(2,3,7,6,1.18)}
 function front(x,y,z,w,h,col,k){quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],col,k)}
@@ -115,15 +115,17 @@ const aluminum=[.77,.78,.77],rubber=[.075,.08,.085],red=[1,.105,.06];
 // Small sky panels avoid oversized primitives when looking beyond the dock.
 for(let x=-14;x<=14;x+=4)for(let y=1;y<=21;y+=4)
   box(x,y,-20,4.02,4.02,.08,[.92,1.02,1.13]);
-for(let s of [-1,1])box(s*1.68,1.91,-5.25,.035,2.22,2.42,steel);
 box(0,-1.28,-12,40,.12,16,[.47,.48,.48]);
 box(0,.79,-19,38,4,.3,[.55,.58,.6]);
 for(let j=-9;j<=9;j++)box(j*1.8,.8,-18.7,.075,4,.12,steel);
 
 box(0,4.75,-4.65,4.9,.12,1.55,steel);
 box(0,5,-3.89,5.1,.17,.22,black);
-box(0,.018,-4.28,2.62,.035,.58,steel);
-box(0,1.46,-17.8,2.56,2.9,.14,[.31,.31,.29]);
+box(0,.018,-4.23,2.62,.035,.68,steel);
+const trailerBack=-17.8;
+box(0,1.46,trailerBack,2.56,2.9,.14,[.58,.58,.56]);
+// Reverse the logo's horizontal UVs for the wall facing the showroom.
+front(0,1.64,trailerBack+.075,-1.88,.47,white,-3);
 for(let j=0;j<16;j++)box((j-7.5)*.155,.005,-11.15,.153,.05,13.48,[.49+.02*(j%3),.37+.018*(j%4),.25]);
 box(0,2.85,-11.15,2.56,.1,13.5,[.64,.63,.58]);
 for(let j=0;j<19;j++){
@@ -140,12 +142,12 @@ for(let s of [-1,1]){
  box(s*1.265,1.445,-4.42,.115,2.89,.16,aluminum);
  box(s*1.176,1.42,-4.422,.04,2.8,.11,rubber);
  // Rear doors folded out toward the dock jambs.
- let angle=.76;
- for(let j=0;j<50;j++){
- let x=1.32+(j+.5)*.018,z=-4.42-(x-1.32)*angle;
- box(s*x,1.43,z,.019,2.78,.075,[.76,.77,.74],0,0);
+ const slope=.76;
+ const yaw=-s*Math.atan(slope);
+ box(s*1.77,1.43,-4.42-.45*slope,.9*Math.hypot(1,slope),2.78,.065,[.76,.77,.74],0,0,yaw);
+ for(const x of [1.35,1.74,2.19]){
+  box(s*x,1.43,-4.378-(x-1.32)*slope,.042,2.78,.045,steel,0,0,yaw);
  }
- for(let x of [1.35,1.74,2.19])box(s*x,1.43,-4.36-(x-1.32)*angle,.042,2.78,.068,steel);
  for(let y of [.22,.93,1.86,2.65]){
  box(s*1.323,y,-4.30,.072,.155,.1,steel);
  box(s*1.423,y,-4.39,.19,.06,.14,aluminum)}
@@ -174,6 +176,8 @@ box(s*2.98,1.35,-3.76,.36,.58,.21,steel);
 box(s*2.98,1.45,-3.63,.22,.22,.08,[.16,1.26,.41])}
 box(0,5.35,-3.7,1.25,.28,.15,[.09,.51,.28]);
 for(let x of [-.3,0,.3])for(let a of [-1,1])box(x+.05*a,5.35,-3.6,.14,.034,.04,white,a*.72);
+const dockThreshold=-3.48;
+const trailerHalfWidth=1.04;
 let door=0,doorTarget=0;
 const liftUniform=gl.getUniformLocation(prog,'lift');
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.STATIC_DRAW);
@@ -218,8 +222,14 @@ function move(dt){
  if(!speed&&!spin)return;
  const angle=cam[3]+spin*dt*.5;
  cam[3]+=spin*dt;
- cam[0]=cl(cam[0]+speed*dt*sin(angle),-1.58,1.58);
- cam[2]=cl(cam[2]+speed*dt*cos(angle),-1.15,23.85);
+ const nextX=cam[0]+speed*dt*sin(angle);
+ const nextZ=cam[2]+speed*dt*cos(angle);
+ const canEnter=door===1&&doorTarget===1&&abs(nextX)<=trailerHalfWidth;
+ const insideDock=cam[2]<dockThreshold;
+ const minZ=insideDock||canEnter?trailerBack+.28:dockThreshold;
+ cam[2]=cl(nextZ,minZ,23.85);
+ const limit=cam[2]<dockThreshold?trailerHalfWidth:1.58;
+ cam[0]=cl(nextX,-limit,limit);
  dirty=true;
 }
 function tween(goal,duration,end){let from=cam.slice();goal=goal.slice();goal[3]=from[3]+Math.atan2(sin(goal[3]-from[3]),cos(goal[3]-from[3]));anim={goal,from,duration,end,elapsed:0}}
@@ -236,7 +246,7 @@ for(let i=0;i<12;i++){let s=side(i),r=(1.995+(y-.17)*.24/1.8-s*x)/(s*dx-dy*.24/1
 if(dz<-.001){
  const t=(-3.59-z)/dz,hitX=abs(x+t*dx),hitY=y+t*dy;
  const pad=cl(19*t*2/(ly*innerHeight),.22,.48);
- if(abs(hitX-2.98)<pad&&abs(hitY-1.45)<pad)return 12;
+ if(t>0&&abs(hitX-2.98)<pad&&abs(hitY-1.45)<pad)return 12;
 }
 return -1}
 function inspect(i){
@@ -292,7 +302,7 @@ C.onpointermove=e=>{if(!drag){let hit=pick(e.clientX,e.clientY);C.style.cursor=h
 if(hit===12){hint.hidden=false;hint.textContent=doorTarget?'Close loading door':'Open loading door'}
 else if(hint.textContent.includes('loading door'))hint.hidden=true;return}
 cam[3]=drag[2]+(drag[0]-e.clientX)*3.6/innerWidth;cam[4]=cl(drag[3]+(e.clientY-drag[1])*2.1/innerHeight,-.82,.82);dirty=true};
-C.onpointerup=e=>{if(!drag)return;if(Math.hypot(drag[0]-e.clientX,drag[1]-e.clientY)<7){let i=pick(e.clientX,e.clientY);if(i===12){doorTarget=1-doorTarget;hint.hidden=true}else if(i>=0)inspect(i)}drag=null};
+C.onpointerup=e=>{if(!drag)return;if(Math.hypot(drag[0]-e.clientX,drag[1]-e.clientY)<7){let i=pick(e.clientX,e.clientY);if(i===12){if(cam[2]>=dockThreshold)doorTarget=1-doorTarget;hint.hidden=true}else if(i>=0)inspect(i)}drag=null};
 C.onpointercancel=()=>drag=null;
 const bindings={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
 window.onkeydown=e=>{
