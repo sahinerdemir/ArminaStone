@@ -1,0 +1,147 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SERA — Mallorca · Fotoğraf turu</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#261c13;color:white;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;user-select:none;overflow:hidden}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;display:inline-grid;place-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid #dfaa6e}button:disabled{opacity:.38;cursor:auto}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main,#shade,.layer{position:fixed;inset:0;overflow:hidden}main{touch-action:none;cursor:grab}main:active{cursor:grabbing}.layer{transition:opacity .65s;opacity:0;pointer-events:none}.layer.on{opacity:1;pointer-events:auto}.photo{position:absolute;transform-origin:0 0;will-change:transform;pointer-events:none}
+#shade{pointer-events:none;background:linear-gradient(#100b0459,transparent 21%,transparent 68%,#120b0399)}
+header,footer{position:fixed;left:3vw;right:3vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header>* ,footer>*{pointer-events:auto}header{top:max(26px,env(safe-area-inset-top))}footer{bottom:max(32px,env(safe-area-inset-bottom))}
+.logo{font:36px Georgia;letter-spacing:6px;text-align:center;text-shadow:0 2px 18px #301d11}.tiny{font:500 10px Arial;letter-spacing:2.2px;text-transform:uppercase;display:block}.logo small{font-size:8px;letter-spacing:3px;margin-top:3px}
+.flex,nav{display:flex;align-items:center;gap:8px}.glass,header button{background:#23191080;backdrop-filter:blur(18px);border:1px solid #ffffff45;border-radius:50px}
+header button,.tools button{width:44px;height:44px;border-radius:50%}header button:hover,.tools button:hover,header button.active{background:#fff;color:#231910}
+h1,h2{font:normal clamp(31px,3.4vw,60px)/1 Georgia;margin:8px 0 0;letter-spacing:-1.4px}nav{position:absolute;left:50%;transform:translateX(-50%);padding:8px;gap:7px}nav button{width:clamp(52px,5vw,86px);height:46px;border-radius:28px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 80px #1a0e043b}nav button[aria-current=true],nav button:hover{box-shadow:0 0 0 2px white}
+[data-tip]{position:relative}[data-tip]:after{position:absolute;content:attr(data-tip);white-space:nowrap;pointer-events:none;bottom:calc(100% + 10px);background:#fffcf6;color:#261c13;padding:9px 14px;border-radius:24px;font-size:12px;opacity:0;transition:opacity .2s}
+@media(hover:hover){[data-tip]:hover:after{opacity:1}}
+.pin{position:absolute;left:0;top:0;border:1px solid #fff9;width:32px;height:32px;border-radius:50%;background:#27190d61;box-shadow:0 1px 8px #26180847;backdrop-filter:blur(5px);will-change:transform}.pin svg{width:16px}.pin:hover,.pin:focus-visible{background:white;color:black;z-index:2}.pin:before{content:"";position:absolute;inset:-6px}
+.tools{gap:0}.quiet .pin,.open .pin,.open header,.open footer,.open #hint{display:none}
+#hint{position:fixed;top:45px;left:50%;transform:translateX(-50%);font-size:13px;pointer-events:none;text-shadow:0 1px 6px black;white-space:nowrap;animation:fade 6s forwards}@keyframes fade{80%{opacity:1}100%{opacity:0}}
+aside{position:fixed;top:18px;bottom:18px;right:18px;width:min(365px,92vw);border-radius:24px;padding:30px;background:#faf7ef;color:#30281e;overflow:auto;box-shadow:0 10px 60px #21180940;animation:enter .32s ease-out}@keyframes enter{from{opacity:0;transform:translateY(20px)}}
+#close{background:#ede8de;border-radius:50%;width:38px;height:38px;position:absolute;right:20px;top:20px}
+#info{margin-top:48px}h2{font-size:42px;margin:18px 0 6px}p{line-height:1.55;color:#766957;margin:8px 0 20px}dl{font-size:13px;margin:22px 0}dd{margin:0;text-align:right;max-width:70%}dl div,.row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfdbd1;padding:14px 0;width:100%;gap:12px}dt{color:#796e60}.cta{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;border:1px solid #352e23;padding:15px;margin:10px 0}.solid{background:#30281e;color:white}.row span{flex:1;text-align:left}.row small{display:block;color:#887967;margin-top:5px}.row img{width:65px;border-radius:8px}.row:hover{color:#995925}
+@media(max-width:880px){footer{bottom:max(18px,env(safe-area-inset-bottom));left:18px;right:18px;padding-bottom:78px}nav{bottom:0}nav button{width:min(13vw,65px);height:38px}#hint{top:88px;font-size:12px}.logo{font-size:26px;letter-spacing:4px}.logo small{font-size:7px;letter-spacing:2px}header{left:18px;right:18px}header button,.tools button{width:39px;height:39px}}
+@media(max-width:720px){aside{width:100%;left:0;top:auto;bottom:0;max-height:46dvh;border-radius:24px 24px 0 0;padding:24px}#info{margin-top:4px}h2{font-size:33px}dl{margin:12px 0}dl div{padding:9px 0}.pin{width:30px;height:30px}}
+@media(max-height:540px){footer{padding:0;bottom:12px}nav{display:none}header{top:12px}#hint{display:none}aside{width:48vw;left:auto;top:8px;bottom:8px;max-height:none;right:8px;border-radius:18px}#info{margin-top:44px}}
+.official,.sample{display:block;width:100%;height:clamp(145px,23vh,235px);border-radius:14px;object-fit:contain;background:white}.sample{background-size:220% auto}#info:has(.official){margin-top:2px}#info h2{font-size:clamp(25px,3.7vw,32px);letter-spacing:-1px;margin-top:24px}#info dl{margin:12px 0}#info dl div{padding:10px 0}.row img{object-fit:contain;max-height:58px}nav button:last-child{background-position:75% center}
+@media(max-width:880px){nav button{width:min(12vw,65px)}}
+@media(max-height:540px){nav{display:flex;bottom:auto;gap:4px;padding:5px}nav button{width:5.4vw;height:28px}footer h1{font-size:22px}.tools button{width:32px;height:32px}}
+@media(max-width:720px){.official,.sample{height:135px}#close{position:sticky;top:0;float:right;z-index:1}#info h2{margin-top:16px}}
+</style>
+<main aria-label="Fotoğraf turu"></main><div id=shade></div>
+<header><div class=logo>SERA<small class=tiny>CASA STUDIO</small></div><div class=flex><button id=pins title="Ürün noktalarını gizle"></button><button id=list title="Ürünler ve favoriler"></button><button id=full title="Tam ekran"></button></div></header>
+<div id=hint>Sürükle ve yakınlaş &nbsp; · &nbsp; Ürünleri + ile keşfet</div>
+<footer><div aria-live=polite><span class=tiny id=counter></span><h1></h1></div><nav class=glass aria-label=Odalar></nav><div class="flex glass tools"><button id=minus title=Uzaklaş></button><button id=reset title="Başlangıç açısı"></button><button id=plus title=Yaklaş></button></div></footer>
+<aside hidden aria-label="Ürün bilgileri"><button id=close title=Kapat></button><section id=info></section></aside>
+<script>
+const photos=["/studio/salon.jpg", "/studio/kitchen.jpg", "/studio/dining.jpg", "/studio/bedroom.jpg", "/studio/kids.jpg", "/studio/ikea.jpg"]
+const rooms=['Salon','Mutfak','Yemek odası','Yatak odası','Çocuk odası']
+const items=[
+[[46,51,'UPPLAND','Üçlü kanepe','224 × 92 × 92','Kilanda açık bej'],[12,72,'Onda','Berjer','108 × 104 × 88','Tarçın kadife'],[88,69,'Onda Moss','Berjer','108 × 104 × 88','Yosun yeşili yün'],[47,74,'Terra','Orta sehpa','Ø 124 × 34','Traverten ve ceviz'],[68,64,'Giro','Yan sehpa','Ø 74 × 43','Ceviz'],[23,34,'Luce','Lambader','Ø 35 × 165','Opal cam ve pirinç'],[73,49,'Riva','Konsol','298 × 44 × 68','Füme meşe']],
+[[57,57,'Pietra','Mutfak adası','280 × 105 × 92','Traverten ve ceviz'],[35,66,'Alto','Bar sandalyesi','48 × 51 × 83','Konyak deri ve meşe'],[51,25,'Bolla','Sarkıt','Ø 26 × 22','Şeffaf cam'],[71,31,'Noce','Mutfak dolabı','90 × 35 × 80','Ceviz kaplama']],
+[[49,63,'Tondo','Yemek masası','240 × 115 × 76','Masif ceviz'],[65,72,'Cala','Sandalye','53 × 56 × 79','Meşe ve keten'],[49,23,'Vela','Sarkıt','Ø 95 × 32','Pileli keten'],[66,31,'Sole','Ayna','Ø 105','Bronz çerçeve'],[34,52,'Linea','Konsol','220 × 44 × 76','Ceviz']],
+[[50,63,'Sogno','Çift kişilik karyola','204 × 224 × 112','Keten döşeme'],[26,61,'Nido','Komodin','62 × 44 × 46','Ceviz'],[71,48,'Alba','Abajur','Ø 32 × 41','Traverten ve opal cam'],[87,62,'Onda Oro','Berjer','108 × 104 × 88','Bal rengi kadife']],
+[[24,69,'Pino','Tek kişilik karyola','105 × 208 × 85','Doğal meşe'],[60,40,'Arco','Kitaplık','155 × 36 × 202','Meşe'],[86,57,'Tavola','Çalışma masası','120 × 55 × 74','Masif meşe'],[79,71,'Mini','Sandalye','39 × 40 × 68','Meşe'],[63,68,'Lino','Puf','Ø 48 × 30','Örgü pamuk'],[49,14,'Luna','Sarkıt','Ø 52','Pirinç ve kâğıt']]]
+const catalogue=[{"url": "https://www.ikea.com/us/en/p/stockholm-sofa-seglora-natural-20245049/", "pic": "https://www.ikea.com/us/en/images/products/stockholm-sofa-seglora-natural__0183763_pe334809_s5.jpg", "code": "202.450.49", "src": "/studio/product-0.jpg"}, {"url": "https://www.ikea.com/us/en/p/dyvlinge-swivel-chair-kelinge-green-30570838/", "pic": "https://www.ikea.com/us/en/images/products/dyvlinge-swivel-chair-kelinge-green__1205904_pe907276_s5.jpg", "code": "305.708.38", "src": "/studio/product-1.jpg"}, {"url": "https://www.ikea.com/us/en/p/stockholm-coffee-table-walnut-veneer-70239710/", "pic": "https://www.ikea.com/us/en/images/products/stockholm-coffee-table-walnut-veneer__0181245_pe332924_s5.jpg", "code": "702.397.10", "src": "/studio/product-2.jpg"}, {"url": "https://www.ikea.com/us/en/p/lohals-rug-flatwoven-natural-00277395/", "pic": "https://www.ikea.com/us/en/images/products/lohals-rug-flatwoven-natural__0280230_pe419175_s5.jpg", "code": "002.773.95", "src": "/studio/product-3.jpg"}, {"url": "https://www.ikea.com/us/en/p/lauters-floor-lamp-brown-ash-white-60405941/", "pic": "https://www.ikea.com/us/en/images/products/lauters-floor-lamp-brown-ash-white__0714123_pe729942_s5.jpg", "code": "604.059.41", "src": "/studio/product-4.jpg"}, {"url": "https://www.ikea.com/us/en/p/stockholm-mirror-walnut-veneer-20503793/", "pic": "https://www.ikea.com/us/en/images/products/stockholm-mirror-walnut-veneer__0906306_pe658294_s5.jpg", "code": "205.037.93", "src": "/studio/product-5.jpg"}, {"url": "https://www.ikea.com/us/en/p/stockholm-2025-sideboard-oak-veneer-10586604/", "pic": "https://www.ikea.com/us/en/images/products/stockholm-2025-sideboard-oak-veneer__1397699_pe967720_s5.jpg", "code": "105.866.04", "src": "/studio/product-6.jpg"}, {"url": "https://www.ikea.com/us/en/p/uppland-sofa-kilanda-light-beige-s39442484/", "pic": "https://www.ikea.com/us/en/images/products/uppland-sofa-kilanda-light-beige__1577723_pe1033470_s5.jpg", "code": "394.424.84", "src": "/studio/product-7.jpg"}]
+rooms.push('IKEA Salon')
+items.push([
+ [43,51,'STOCKHOLM','Üçlü kanepe','211 × 88 × 80','Seglora doğal deri'],
+ [84,64,'DYVLINGE','Döner berjer','63 × 75 × 68','Kelinge yeşil'],
+ [45,70,'STOCKHOLM','Orta sehpa','180 × 59 × 40','Ceviz kaplama'],
+ [67,83,'LOHALS','Düz dokuma halı','200 × 300','Doğal jüt'],
+ [19.5,30,'LAUTERS','Lambader','120–150 (yükseklik)','Kahverengi dişbudak / beyaz'],
+ [78.5,26,'STOCKHOLM','Duvar aynası','Ø 80 × 10','Ceviz kaplama'],
+ [71,50,'STOCKHOLM 2025','Konsol','161 × 42 × 83','Meşe kaplama']
+])
+const product=(j,i)=>j===5?catalogue[i]:j===0&&i===0?catalogue[7]:null
+const favId=(j,i)=>j===5?product(j,i).code:items[j][i][2]
+
+const $=q=>document.querySelector(q),main=$('main'),panel=$('aside'),info=$('#info'),nav=$('nav'),body=document.body
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
+const cross='M6 6l12 12M18 6L6 18',add='M5 12h14M12 5v14',heart='M12 21L3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z'
+for(let [k,d] of Object.entries({close:cross,plus:add,minus:'M5 12h14',reset:'M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5M9 12h6M12 9v6',pins:'M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',list:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',full:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6'}))$('#'+k).innerHTML=svg(d)
+let current=-1,layer,img,dots,focusItem=null,restore,cam=[.5,.5,1],target=cam.slice(),raf,keys=new Set(),prev=0
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),W=()=>innerWidth,H=()=>innerHeight,R=1672/941,base=()=>Math.max(W(),H()*R),initial=()=>[.5,.5,W()/H()>1.6?1.09:1.035]
+function limit(c){c[2]=clamp(c[2],1,2.8);let x=W()/base()/c[2]/2,y=H()*R/base()/c[2]/2;c[0]=clamp(c[0],x,1-x);c[1]=clamp(c[1],y,1-y);return c}
+function paint(){
+ limit(cam);let w=base()*cam[2],h=w/R,x=W()/2-w*cam[0],y=H()/2-h*cam[1]
+ img.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+w/1672+')'
+ dots.forEach((b,i)=>{const [u,v]=items[current][i];let a=x+w*u/100,t=y+h*v/100;b.style.transform='translate3d('+a+'px,'+t+'px,0) translate(-50%,-50%)';b.hidden=a<10||a>W()-10||t<12||t>H()-10;b.disabled=b.hidden})
+ $('#minus').disabled=target[2]<=1;$('#plus').disabled=target[2]>=2.8
+}
+function loop(t){
+ raf=0;let dt=Math.min(48,t-prev||16);prev=t
+ let key=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
+ target[0]+=key('ArrowRight','ArrowLeft')*dt*.00042/target[2];target[1]+=key('s','w')*dt*.00032/target[2];target[2]*=Math.exp(key('ArrowUp','ArrowDown')*dt*.001)
+ limit(target);let k=1-Math.exp(-dt/(keys.size?65:105))
+ cam=cam.map((c,i)=>Math.abs(target[i]-c)<.00006?target[i]:c+(target[i]-c)*k);paint()
+ if(keys.size||cam.some((c,i)=>c!==target[i]))wake()
+}
+function wake(){if(!raf)raf=requestAnimationFrame(loop)}
+function zoom(z,x=W()/2,y=H()/2){let old=target[2],n=clamp(old*z,1,2.8);target[0]+=(x-W()/2)/base()*(1/old-1/n);target[1]+=(y-H()/2)*R/base()*(1/old-1/n);target[2]=n;limit(target);wake()}
+function go(j){
+ closePanel();if(j===current){target=initial();wake();return}
+ if(layer){let last=layer;last.classList.remove('on');last.inert=true;setTimeout(()=>last.remove(),720)}
+ current=j;layer=document.createElement('div');layer.className='layer';img=new Image();img.width=1672;img.height=941;img.className='photo';img.alt=rooms[j];img.src=photos[j];layer.append(img)
+ dots=items[j].map(([u,v,name,type],i)=>{let b=document.createElement('button');b.className='pin';b.dataset.tip=name+' · '+type;b.setAttribute('aria-label',b.dataset.tip);b.innerHTML=svg(add);b.onclick=()=>detail(i);layer.append(b);return b})
+ main.append(layer);target=initial();cam=[.5,.5,target[2]+.13];paint();layer.offsetWidth;layer.classList.add('on');wake()
+ $('h1').textContent=rooms[j];$('#counter').textContent='0'+(j+1)+'   /   0'+rooms.length;Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-current',i===j))
+}
+rooms.forEach((s,i)=>{let b=document.createElement('button');b.dataset.tip=s;b.setAttribute('aria-label',s);b.style.backgroundImage='url('+photos[i]+')';b.onclick=()=>go(i);nav.append(b)})
+let fav=new Set()
+try{fav=new Set(JSON.parse(localStorage.seraPhotoFav||'[]'))}catch{}
+function show(){if(panel.hidden)restore=cam.slice();keys.clear();body.classList.add('open');panel.hidden=false;panel.scrollTop=0;$('#close').focus()}
+function closePanel(){if(panel.hidden)return;panel.hidden=true;body.classList.remove('open');focusItem=null;target=restore.slice();wake()}
+function frameItem(){
+ let [u,v]=items[current][focusItem],r=panel.getBoundingClientRect(),bottom=r.left===0
+ let z=Math.max(1.22,Math.min(2.35,(bottom?W():r.left)/base()/(focusItem===0?.47:.32)))
+ target=[u/100+(bottom?0:(W()-r.left)/2/base()/z),v/100+(bottom?(H()-r.top)*R/2/base()/z:0),z];limit(target);wake()
+}
+function detail(i){
+ show();focusItem=i
+ let [u,v,name,type,size,mat]=items[current][i],real=product(current,i),id=favId(current,i)
+ let seat=name==='UPPLAND'?47:current===5&&i<2?43:0
+ info.innerHTML=`
+ <span class=tiny>${real?'IKEA · ABD':rooms[current]+' · SERA'}</span>
+ <h2>${name}</h2><p>${type}</p>
+ ${real?'<img class=official alt="'+name+' '+type+' · IKEA ürün fotoğrafı" src="'+real.src+'">':'<div role="img" aria-label="'+name+'" class=sample></div>'}
+ <dl><div><dt>Ölçü</dt><dd>${size} cm</dd></div><div><dt>Malzeme / renk</dt><dd>${mat}</dd></div>
+ ${seat?'<div><dt>Oturma yüksekliği</dt><dd>'+seat+' cm</dd></div>':''}
+ ${real?'<div><dt>Ürün kodu</dt><dd>'+real.code+'</dd></div>':''}</dl>
+ ${real?'<a class="cta solid" target="_blank" rel="noopener" href="'+real.url+'">IKEA’da incele ↗</a>':''}
+ <button class=cta id=save></button><p><small>${real?'Ürün fotoğrafı ve ölçüler IKEA ABD kataloğundan. Ölçüler yuvarlanmıştır. Oda görseli temsili ve yaklaşık ölçeklidir.':'Konsept ürün · Ölçü ve malzemeler örnektir.'}</small></p>`
+ if(!real){let s=$('.sample');s.style.backgroundImage='url('+photos[current]+')';s.style.backgroundPosition=u+'% '+v+'%'}
+ let b=$('#save'),refresh=()=>{b.innerHTML=svg(heart)+(fav.has(id)?'Favorilerden çıkar':'Favorilere ekle');b.setAttribute('aria-pressed',fav.has(id))}
+ b.onclick=()=>{if(fav.has(id))fav.delete(id);else fav.add(id);try{localStorage.seraPhotoFav=JSON.stringify([...fav])}catch{}refresh()};refresh();frameItem()
+}
+function catalog(only=false){
+ show();info.innerHTML='<span class=tiny>SERA &nbsp; / &nbsp; MALLORCA</span><h2>'+(only?'Favoriler':'Ürünler')+'</h2><button class=cta id=filter>'+(only?'Tüm ürünlere dön':svg(heart)+' Favoriler ('+fav.size+')')+'</button>'
+ $('#filter').onclick=()=>catalog(!only)
+ if(only&&!fav.size)info.insertAdjacentHTML('beforeend','<p>Bir ürünün detayını açıp favorilerine ekleyebilirsin.</p>')
+ items.forEach((arr,j)=>arr.forEach(([u,v,n,t],i)=>{if(only&&!fav.has(favId(j,i)))return;let b=document.createElement('button');b.className='row';b.innerHTML='<img alt="" src="'+(product(j,i)?.src||photos[j])+'"><span>'+n+'<small>'+rooms[j]+' · '+t+'</small></span>'+(fav.has(favId(j,i))?'♥':'↗');b.onclick=()=>{closePanel();if(current!==j){go(j);cam=target.slice()}detail(i)};info.append(b)}))
+}
+$('#close').onclick=closePanel;$('#list').onclick=()=>catalog()
+$('#pins').onclick=e=>{let on=body.classList.toggle('quiet');e.currentTarget.classList.toggle('active',on);e.currentTarget.title=on?'Ürün noktalarını göster':'Ürün noktalarını gizle';$('#hint').hidden=true}
+if(!document.fullscreenEnabled)$('#full').remove();else $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+$('#plus').onclick=()=>zoom(1.28);$('#minus').onclick=()=>zoom(1/1.28);$('#reset').onclick=()=>go(current)
+let pts=new Map(),moved=false,origin
+const sep=()=>{let [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1}
+main.onpointerdown=e=>{if(!panel.hidden||e.button)return;$('#hint').hidden=true;if(!pts.size){origin=[e.clientX,e.clientY];moved=false;target=cam.slice()}pts.set(e.pointerId,[e.clientX,e.clientY]);e.target.closest('button,main').setPointerCapture(e.pointerId)}
+main.onpointermove=e=>{
+ let p=pts.get(e.pointerId);if(!p)return
+ let x=e.clientX,y=e.clientY,d=pts.size===2?sep():0;pts.set(e.pointerId,[x,y])
+ if(d){moved=true;let [a,b]=[...pts.values()];zoom(sep()/d,(a[0]+b[0])/2,(a[1]+b[1])/2)}
+ else if(moved||Math.hypot(x-origin[0],y-origin[1])>4){moved=true;target[0]-=(x-p[0])/base()/target[2];target[1]-=(y-p[1])*R/base()/target[2];limit(target);wake()}
+}
+main.onpointerup=main.onpointercancel=e=>pts.delete(e.pointerId)
+main.addEventListener('click',e=>{if(moved&&e.detail){e.stopPropagation();return}if(!panel.hidden){closePanel();e.stopPropagation();return}
+ if(e.target.closest('button')||body.classList.contains('quiet'))return
+ let rect=img.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*100,y=(e.clientY-rect.top)/rect.height*100
+ let index=-1,best=1;items[current].forEach(([u,v],i)=>{let d=((x-u)/(i?6:12))**2+((y-v)/9)**2;if(d<best){best=d;index=i}});if(index>=0)detail(index)
+},true)
+main.onwheel=e=>{e.preventDefault();if(panel.hidden)zoom(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY)}
+onkeydown=e=>{if(e.key==='Escape')return closePanel();if(!panel.hidden)return
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','s','w'].includes(e.key)){e.preventDefault();keys.add(e.key);wake()}
+ else if(e.key==='0')go(current);else if(/^[1-6]$/.test(e.key))go(+e.key-1);else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.83)}
+onkeyup=e=>keys.delete(e.key);onblur=()=>{keys.clear();pts.clear()}
+onresize=()=>{paint();if(focusItem!==null)frameItem();wake()}
+onhashchange=()=>go(location.hash==="#ikea"?5:0)
+go(location.hash==="#ikea"?5:0)
+</script></html>
